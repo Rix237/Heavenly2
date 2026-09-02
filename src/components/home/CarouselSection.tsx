@@ -12,6 +12,7 @@ interface CarouselProps {
   items: CarouselItem[];
   title: string;
   subtitle: string;
+  priority?: boolean;
 }
 
 const CAROUSEL_1_ITEMS: CarouselItem[] = [
@@ -68,7 +69,7 @@ const getOffset = (index: number, activeIndex: number, total: number) => {
   return diff;
 };
 
-function CoverflowCarousel({ items, title, subtitle }: CarouselProps) {
+function CoverflowCarousel({ items, title, subtitle, priority = false }: CarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [touchStart, setTouchStart] = useState(0);
@@ -123,7 +124,7 @@ function CoverflowCarousel({ items, title, subtitle }: CarouselProps) {
 
   return (
     <div 
-      className="relative w-full h-[70vh] min-h-[500px] flex items-center justify-center overflow-hidden bg-transparent select-none mb-10"
+      className="relative w-full h-[55vh] min-h-[380px] md:h-[70vh] md:min-h-[500px] flex items-center justify-center overflow-hidden bg-transparent select-none mb-4 md:mb-10"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onMouseEnter={() => setIsPaused(true)}
@@ -181,6 +182,8 @@ function CoverflowCarousel({ items, title, subtitle }: CarouselProps) {
                   <motion.img 
                     src={item.image} 
                     alt=""
+                    loading="eager"
+                    fetchPriority={priority ? "high" : "low"}
                     className="w-full h-full object-cover transition-transform duration-1000"
                     animate={{ scale: isActive ? 1.05 : 1 }}
                   />
@@ -240,9 +243,9 @@ export default function CarouselSection() {
   const { t } = useTranslation();
 
   return (
-    <section id="realisations" className="pt-20 pb-10">
+    <section id="realisations" className="pt-10 md:pt-20 pb-10">
       {/* Global Section Title */}
-      <div className="text-center mb-16 relative z-20">
+      <div className="text-center mb-6 md:mb-16 relative z-20">
          <h2 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white uppercase tracking-wider mb-4 leading-tight">
            {t('carousel.section_title')}
          </h2>
@@ -254,6 +257,7 @@ export default function CarouselSection() {
         items={CAROUSEL_1_ITEMS} 
         title={t('carousel.agri.title')} 
         subtitle={t('carousel.agri.subtitle')} 
+        priority={true}
       />
 
       {/* Second Carousel */}
