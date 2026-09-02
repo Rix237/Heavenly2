@@ -124,7 +124,7 @@ function CoverflowCarousel({ items, title, subtitle, priority = false }: Carouse
 
   return (
     <div 
-      className="relative w-full h-[55vh] min-h-[380px] md:h-[70vh] md:min-h-[500px] flex items-center justify-center overflow-hidden bg-transparent select-none mb-4 md:mb-10"
+      className="relative w-full py-8 md:py-12 flex items-center justify-center overflow-hidden bg-transparent select-none mb-4 md:mb-10"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onMouseEnter={() => setIsPaused(true)}
