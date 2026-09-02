@@ -13,6 +13,14 @@
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:title" content="Heavenly Technologies" />
     <meta property="twitter:description" content="L'excellence technologique à votre service. Sécurité, Réseaux, IoT et plus." />
+    
+    <script>
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import Logo from "../ui/Logo";
 import { useTranslation } from "react-i18next";
+import ScrollReveal from "../ui/ScrollReveal";
 
 export default function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-dark-panel border-t border-white/10 pt-16 pb-8 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="relative z-20 bg-dark-panel border-t border-white/10 pt-16 pb-8 transition-colors duration-300">
+      <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="col-span-1 md:col-span-1">
@@ -86,7 +87,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Heavenly Technologies.
           </p>
         </div>
-      </div>
+      </ScrollReveal>
     </footer>
   );
 }

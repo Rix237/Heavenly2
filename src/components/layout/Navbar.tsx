@@ -9,6 +9,7 @@ import AuthModal from "../ui/AuthModal";
 
 const NAV_LINKS = [
   { label: "nav.home", href: "/" },
+  { label: "nav.realisations", href: "/#realisations" },
   { label: "nav.services", href: "/services" },
   { label: "nav.wifi", href: "/wifi-zone" },
   { label: "nav.contact", href: "/contact" },
@@ -21,7 +22,15 @@ export default function Navbar() {
   const { t, i18n } = useTranslation();
   const { currentUser, logout } = useAuth();
 
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const [theme, setTheme] = useState(() => {
+    if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+      return localStorage.getItem('theme') as string;
+    }
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    return 'light';
+  });
 
   useEffect(() => {
     if (theme === 'dark') {
@@ -31,6 +40,16 @@ export default function Navbar() {
     }
     localStorage.setItem('theme', theme);
   }, [theme]);
+
+  // Handle smooth scrolling for hash links
+  useEffect(() => {
+    if (location.hash) {
+      const element = document.querySelector(location.hash);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, [location]);
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
@@ -62,11 +81,11 @@ export default function Navbar() {
                 to={link.href}
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-electric-cyan relative py-2",
-                  location.pathname === link.href ? "text-electric-blue" : "text-gray-400"
+                  (location.pathname + location.hash === link.href || (location.pathname === link.href && !location.hash && link.href === "/")) ? "text-electric-blue" : "text-gray-400"
                 )}
               >
                 {t(link.label)}
-                {location.pathname === link.href && (
+                {(location.pathname + location.hash === link.href || (location.pathname === link.href && !location.hash && link.href === "/")) && (
                   <span className="absolute bottom-0 left-0 w-full h-[2px] bg-electric-blue rounded-full" />
                 )}
               </Link>
@@ -123,7 +142,7 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className={cn(
                   "block px-3 py-2 rounded-md text-base font-medium",
-                  location.pathname === link.href
+                  (location.pathname + location.hash === link.href || (location.pathname === link.href && !location.hash && link.href === "/"))
                     ? "bg-electric-blue/10 text-electric-blue"
                     : "text-gray-400 hover:text-white hover:bg-white/5"
                 )}

@@ -5,6 +5,7 @@ import { initReactI18next } from 'react-i18next';
 const fr = {
   nav: {
     home: "Accueil",
+    realisations: "Réalisations",
     services: "Services",
     wifi: "Wifi Zone",
     contact: "Contact"
@@ -15,6 +16,7 @@ const fr = {
     title3: "à votre service",
     desc: "Heavenly Technologies propulse votre entreprise dans la nouvelle ère numérique. Expertise de pointe en cybersécurité, réseaux haute performance, et solutions IoT sur mesure.",
     btn_services: "Nos Services",
+    btn_realisations: "Sur le Terrain",
     btn_contact: "Nous Contacter"
   },
   services: {
@@ -45,6 +47,32 @@ const fr = {
     message: "Message",
     send: "Envoyer le message"
   },
+  carousel: {
+    section_title: "Sur le terrain",
+    more_text_1: "ET BIEN",
+    more_text_highlight: "PLUS",
+    more_text_2: "ENCORE...",
+    agri: {
+      title: "ECOLE TECHNIQUE D'AGRICULTURE - DIBOMBARI",
+      subtitle: "Installation d'un système de vidéo surveillance solaire complet avec accès distant"
+    },
+    palace: {
+      title: "PALAIS ROYALE DE BAFOUSSAM",
+      subtitle: "Installation des cameras pour contrôler les entrée/sortie de la chefferie et son musée"
+    },
+    schools: {
+      title: "ÉTABLISSEMENTS SCOLAIRE",
+      subtitle: "Installation des salles informatiques, équipements réseaux et cameras dans plusieurs lycées, collèges et instituts"
+    },
+    servers: {
+      title: "SERVEURS ET RÉSEAUX D'ENTREPRISE",
+      subtitle: "Installation des réseaux et serveurs sécurisé sur mesure pour vous"
+    },
+    internet: {
+      title: "INSTALLATION INTERNET HAUT DEBIT",
+      subtitle: "Configuration des wifizone (vente de connexion internet) ou usage personnel"
+    }
+  },
   footer: {
     desc: "Votre partenaire de confiance pour l'innovation numérique et la sécurité des infrastructures.",
     quick_links: "Liens Rapides",
@@ -56,6 +84,7 @@ const fr = {
 const en = {
   nav: {
     home: "Home",
+    realisations: "Projects",
     services: "Services",
     wifi: "Wifi Zone",
     contact: "Contact"
@@ -66,6 +95,7 @@ const en = {
     title3: "at your service",
     desc: "Heavenly Technologies propels your business into the new digital era. Cutting-edge expertise in cybersecurity, high-performance networks, and custom IoT solutions.",
     btn_services: "Our Services",
+    btn_realisations: "Field Work",
     btn_contact: "Contact Us"
   },
   services: {
@@ -95,6 +125,32 @@ const en = {
     subj_other: "Other",
     message: "Message",
     send: "Send message"
+  },
+  carousel: {
+    section_title: "On the field",
+    more_text_1: "AND MUCH",
+    more_text_highlight: "MORE",
+    more_text_2: "TO COME...",
+    agri: {
+      title: "TECHNICAL SCHOOL OF AGRICULTURE - DIBOMBARI",
+      subtitle: "Installation of a complete solar video surveillance system with remote access"
+    },
+    palace: {
+      title: "ROYAL PALACE OF BAFOUSSAM",
+      subtitle: "Installation of cameras to monitor the entrance/exit of the chiefdom and its museum"
+    },
+    schools: {
+      title: "SCHOOLS & EDUCATIONAL INSTITUTIONS",
+      subtitle: "Installation of computer labs, network equipment, and cameras in several high schools and institutes"
+    },
+    servers: {
+      title: "ENTERPRISE SERVERS AND NETWORKS",
+      subtitle: "Installation of secure, custom-tailored networks and servers"
+    },
+    internet: {
+      title: "HIGH-SPEED INTERNET INSTALLATION",
+      subtitle: "Configuration of wifi zones (internet connection sales) or personal use"
+    }
   },
   footer: {
     desc: "Your trusted partner for digital innovation and infrastructure security.",

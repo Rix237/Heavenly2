@@ -20,16 +20,19 @@ export default function Antigravity() {
       init();
     };
 
-    window.addEventListener('resize', handleResize);
-    canvas.addEventListener('mousemove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-    });
-    canvas.addEventListener('mouseleave', () => {
+    const handleMouseMove = (e: MouseEvent) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+    };
+    
+    const handleMouseLeave = () => {
         mouse.x = -1000;
         mouse.y = -1000;
-    });
+    };
+
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseleave', handleMouseLeave);
 
     class Particle {
       x: number;
@@ -142,6 +145,8 @@ export default function Antigravity() {
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseleave', handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
@@ -149,7 +154,7 @@ export default function Antigravity() {
   return (
     <canvas 
         ref={canvasRef} 
-        className="absolute inset-0 z-0 pointer-events-auto bg-dark-bg"
+        className="fixed inset-0 z-0 pointer-events-none bg-dark-bg"
         style={{ width: '100%', height: '100%', fontSize: '16px', lineHeight: '20px' }}
     />
   );
