@@ -14,7 +14,7 @@ export default function Contact() {
 
   const handleSubmit = (e: any) => {
       e.preventDefault();
-      const mailtoLink = `mailto:heavenlytechnologie@gmail.com?subject=${encodeURIComponent(`[${formData.subject.toUpperCase()}] Contact depuis le site - ${formData.name}`)}&body=${encodeURIComponent(`Nom: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+      const mailtoLink = `mailto:heavenlytech@heavenly-tech.com?subject=${encodeURIComponent(`[${formData.subject.toUpperCase()}] Contact depuis le site - ${formData.name}`)}&body=${encodeURIComponent(`Nom: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
       window.location.href = mailtoLink;
   };
 
@@ -91,13 +91,13 @@ export default function Contact() {
                     </a>
 
                     {/* Email */}
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=heavenlytechnologie@gmail.com" target="_blank" rel="noreferrer" className="flex items-start gap-4 p-4 rounded-2xl bg-dark-panel/50 border border-white/5 hover:border-red-400/30 transition-colors group">
-                        <div className="w-12 h-12 bg-red-400/10 rounded-xl flex items-center justify-center text-red-400 flex-shrink-0 group-hover:bg-red-400 group-hover:text-white transition-colors">
+                    <a href="mailto:heavenlytech@heavenly-tech.com" className="flex items-start gap-4 p-4 rounded-2xl bg-dark-panel/50 border border-white/5 hover:border-electric-blue/30 transition-colors group">
+                        <div className="w-12 h-12 bg-electric-blue/10 rounded-xl flex items-center justify-center text-electric-blue flex-shrink-0 group-hover:bg-electric-blue group-hover:text-white transition-colors">
                             <Mail className="w-6 h-6" />
                         </div>
                         <div>
-                            <h3 className="text-white font-medium mb-1">Email via Gmail</h3>
-                            <p className="text-gray-400 text-sm group-hover:text-red-400 transition-colors">heavenlytechnologie@gmail.com</p>
+                            <h3 className="text-white font-medium mb-1">Email</h3>
+                            <p className="text-gray-400 text-sm group-hover:text-electric-cyan transition-colors">heavenlytech@heavenly-tech.com</p>
                         </div>
                     </a>
                 </div>

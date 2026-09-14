@@ -52,9 +52,9 @@ export default function Footer() {
             <h3 className="font-display font-semibold text-white mb-4">{t("footer.contact")}</h3>
             <ul className="space-y-4">
               <li>
-                <a href="mailto:heavenlytechnologie@gmail.com" className="flex items-start gap-3 group text-gray-400 hover:text-white transition-colors">
+                <a href="mailto:heavenlytech@heavenly-tech.com" className="flex items-start gap-3 group text-gray-400 hover:text-white transition-colors">
                   <Mail className="w-5 h-5 text-electric-blue mt-0.5 group-hover:text-electric-cyan transition-colors" />
-                  <span className="text-sm">heavenlytechnologie@gmail.com</span>
+                  <span className="text-sm">heavenlytech@heavenly-tech.com</span>
                 </a>
               </li>
               <li>
