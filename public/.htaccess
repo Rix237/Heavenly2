@@ -1,6 +1,17 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Aperçu OpenGraph / WhatsApp dédié pour la section BTP (/services?pole=btp et /btp)
+  RewriteCond %{QUERY_STRING} (^|&)pole=btp(&|$) [NC]
+  RewriteRule ^services/?$ /btp.html [L]
+  RewriteRule ^btp/?$ /btp.html [L]
+
+  # Aperçus OpenGraph dédiés pour les autres pages principales
+  RewriteRule ^services/?$ /services-it.html [L]
+  RewriteRule ^wifi-zone/?$ /wifi-zone.html [L]
+  RewriteRule ^contact/?$ /contact.html [L]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

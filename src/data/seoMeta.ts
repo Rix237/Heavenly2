@@ -25,7 +25,7 @@ export function resolvePageSeoMeta(pathname: string, search: string = ""): PageS
   const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
   const pole = params.get("pole");
 
-  if (cleanPath === "/services" && pole === "btp") {
+  if (cleanPath === "/btp" || (cleanPath === "/services" && pole === "btp")) {
     return {
       title: "Bâtiments & Travaux Publics (BTP) | Heavenly Technologies",
       description:
@@ -35,7 +35,7 @@ export function resolvePageSeoMeta(pathname: string, search: string = ""): PageS
         "Architecture 2D/3D, construction de bâtiments, travaux publics, rénovation et maîtrise d'œuvre clé en main par Heavenly Technologies.",
       image: BTP_OG_IMAGE,
       imageAlt: "Heavenly Technologies — Pôle Bâtiments et Travaux Publics (Architecture, Construction et Génie Civil)",
-      pathWithQuery: "/services?pole=btp",
+      pathWithQuery: cleanPath === "/btp" ? "/btp" : "/services?pole=btp",
     };
   }
 
@@ -155,6 +155,8 @@ export function injectSeoMetaIntoHtml(
   output = replaceMetaByAttr(output, "property", "og:title", meta.ogTitle);
   output = replaceMetaByAttr(output, "property", "og:description", meta.ogDescription);
   output = replaceMetaByAttr(output, "property", "og:image", meta.image);
+  output = replaceMetaByAttr(output, "property", "og:image:secure_url", meta.image);
+  output = replaceMetaByAttr(output, "property", "og:image:type", "image/jpeg");
   output = replaceMetaByAttr(output, "property", "og:image:alt", meta.imageAlt);
 
   output = replaceMetaByAttr(output, "name", "twitter:url", fullUrl);

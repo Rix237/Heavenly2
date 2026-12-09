@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Building2,
   ChevronRight,
@@ -22,11 +22,14 @@ type ServicePole = "it" | "btp";
 
 export default function Services() {
   const { t } = useTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const prefersReducedMotion = useReducedMotion();
 
   const poleParam = searchParams.get("pole");
-  const activePole: ServicePole = poleParam === "btp" ? "btp" : "it";
+  const isBtpRoute = location.pathname.replace(/\/+$/, "") === "/btp";
+  const activePole: ServicePole = isBtpRoute || poleParam === "btp" ? "btp" : "it";
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
@@ -34,6 +37,10 @@ export default function Services() {
 
   const handleSelectPole = (pole: ServicePole) => {
     if (pole === activePole) return;
+    if (isBtpRoute) {
+      navigate(`/services?pole=${pole}`);
+      return;
+    }
     setSearchParams({ pole });
   };
 
