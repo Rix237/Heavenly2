@@ -6,11 +6,13 @@ import Services from "./pages/Services";
 import WifiZone from "./pages/WifiZone";
 import Contact from "./pages/Contact";
 import { AuthProvider } from "./contexts/AuthContext";
+import RouteMeta from "./components/seo/RouteMeta";
 
 export default function App() {
   return (
     <AuthProvider>
       <Router>
+        <RouteMeta />
         <div className="flex flex-col min-h-screen">
           <Navbar />
           <main className="flex-grow">
