@@ -14,7 +14,7 @@ export const DEFAULT_OG_IMAGE =
   "https://ik.imagekit.io/t0vanxkvk/Thumbnail/Artboard%203@2x-100.jpg?updatedAt=1788368242030";
 
 export const BTP_OG_IMAGE =
-  "https://ik.imagekit.io/t0vanxkvk/Heavenly/Blueprint-to-villa%20corporate%20preview%20bannerde.webp?updatedAt=1796823661060";
+  "https://ik.imagekit.io/t0vanxkvk/Heavenly/Blueprint-to-villa%20corporate%20preview%20bannerde.webp?tr=f-jpg,w-1200,h-630,c-at_max,q-85&updatedAt=1796823661060";
 
 /**
  * Résout les métadonnées SEO & OpenGraph (aperçu WhatsApp / Facebook / LinkedIn / X)
@@ -115,7 +115,7 @@ function replaceMetaByAttr(
   const escapedAttr = attrValue.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const safeContent = escapeHtmlAttr(content);
   const regex = new RegExp(
-    `<meta\\s+${attrName}=["']${escapedAttr}["']\\s+content=["'][^"']*["']\\s*/?>`,
+    `<meta\\s+${attrName}=(?:"${escapedAttr}"|'${escapedAttr}')\\s+content=(?:"[^"]*"|'[^']*')\\s*/?>`,
     "i"
   );
   const replacement = `<meta ${attrName}="${attrValue}" content="${safeContent}" />`;
@@ -145,7 +145,7 @@ export function injectSeoMetaIntoHtml(
   );
 
   output = output.replace(
-    /<link\s+rel=["']canonical["']\s+href=["'][^"']*["']\s*\/?>/i,
+    /<link\s+rel=(?:"canonical"|'canonical')\s+href=(?:"[^"]*"|'[^']*')\s*\/?>/i,
     `<link rel="canonical" href="${escapeHtmlAttr(fullUrl)}" />`
   );
 
@@ -154,10 +154,25 @@ export function injectSeoMetaIntoHtml(
   output = replaceMetaByAttr(output, "property", "og:url", fullUrl);
   output = replaceMetaByAttr(output, "property", "og:title", meta.ogTitle);
   output = replaceMetaByAttr(output, "property", "og:description", meta.ogDescription);
-  output = replaceMetaByAttr(output, "property", "og:image", meta.image);
-  output = replaceMetaByAttr(output, "property", "og:image:secure_url", meta.image);
-  output = replaceMetaByAttr(output, "property", "og:image:type", "image/jpeg");
-  output = replaceMetaByAttr(output, "property", "og:image:alt", meta.imageAlt);
+
+  const safeImage = escapeHtmlAttr(meta.image);
+  const safeAlt = escapeHtmlAttr(meta.imageAlt);
+  const ogImageBlock = [
+    `<meta property="og:image" content="${safeImage}" />`,
+    `    <meta property="og:image:secure_url" content="${safeImage}" />`,
+    `    <meta property="og:image:type" content="image/jpeg" />`,
+    `    <meta property="og:image:width" content="1200" />`,
+    `    <meta property="og:image:height" content="630" />`,
+    `    <meta property="og:image:alt" content="${safeAlt}" />`,
+  ].join("\n");
+
+  const ogImageRegex =
+    /<meta\s+property=(?:"og:image"|'og:image')\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i;
+  if (ogImageRegex.test(output)) {
+    output = output.replace(ogImageRegex, ogImageBlock);
+  } else {
+    output = output.replace("</head>", `    ${ogImageBlock}\n  </head>`);
+  }
 
   output = replaceMetaByAttr(output, "name", "twitter:url", fullUrl);
   output = replaceMetaByAttr(output, "name", "twitter:title", meta.ogTitle);
