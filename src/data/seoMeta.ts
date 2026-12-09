@@ -11,7 +11,7 @@ export interface PageSeoMeta {
 export const SITE_DEFAULT_ORIGIN = "https://heavenly-tech.com";
 
 export const DEFAULT_OG_IMAGE =
-  "https://ik.imagekit.io/t0vanxkvk/Thumbnail/Artboard%203@2x-100.jpg?updatedAt=1788368242030";
+  "https://ik.imagekit.io/t0vanxkvk/Heavenly/Heavenly%20Tech%20geometric%20blue%20banner.webp?tr=f-jpg,w-1200,h-630,c-at_max,q-85&updatedAt=1796827806970";
 
 export const BTP_OG_IMAGE =
   "https://ik.imagekit.io/t0vanxkvk/Heavenly/Blueprint-to-villa%20corporate%20preview%20bannerde.webp?tr=f-jpg,w-1200,h-630,c-at_max,q-85&updatedAt=1796823661060";
@@ -154,25 +154,12 @@ export function injectSeoMetaIntoHtml(
   output = replaceMetaByAttr(output, "property", "og:url", fullUrl);
   output = replaceMetaByAttr(output, "property", "og:title", meta.ogTitle);
   output = replaceMetaByAttr(output, "property", "og:description", meta.ogDescription);
-
-  const safeImage = escapeHtmlAttr(meta.image);
-  const safeAlt = escapeHtmlAttr(meta.imageAlt);
-  const ogImageBlock = [
-    `<meta property="og:image" content="${safeImage}" />`,
-    `    <meta property="og:image:secure_url" content="${safeImage}" />`,
-    `    <meta property="og:image:type" content="image/jpeg" />`,
-    `    <meta property="og:image:width" content="1200" />`,
-    `    <meta property="og:image:height" content="630" />`,
-    `    <meta property="og:image:alt" content="${safeAlt}" />`,
-  ].join("\n");
-
-  const ogImageRegex =
-    /<meta\s+property=(?:"og:image"|'og:image')\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i;
-  if (ogImageRegex.test(output)) {
-    output = output.replace(ogImageRegex, ogImageBlock);
-  } else {
-    output = output.replace("</head>", `    ${ogImageBlock}\n  </head>`);
-  }
+  output = replaceMetaByAttr(output, "property", "og:image", meta.image);
+  output = replaceMetaByAttr(output, "property", "og:image:secure_url", meta.image);
+  output = replaceMetaByAttr(output, "property", "og:image:type", "image/jpeg");
+  output = replaceMetaByAttr(output, "property", "og:image:width", "1200");
+  output = replaceMetaByAttr(output, "property", "og:image:height", "630");
+  output = replaceMetaByAttr(output, "property", "og:image:alt", meta.imageAlt);
 
   output = replaceMetaByAttr(output, "name", "twitter:url", fullUrl);
   output = replaceMetaByAttr(output, "name", "twitter:title", meta.ogTitle);
